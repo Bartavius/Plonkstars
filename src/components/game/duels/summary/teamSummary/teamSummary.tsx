@@ -5,7 +5,7 @@ import DuelsTeamBox from "./teamBox";
 import "./teamSummary.css";
 import UserIcon from "@/components/user/UserIcon";
 import { BiSolidLeftArrow, BiSolidRightArrow } from "react-icons/bi";
-import playerTitlesJSON from "./playerTitles.json" assert { type: "json" };
+import playerTitlesJSON from "./playerTitles.json" with { type: "json" };
 
 const PLAYER_TITLES = (playerTitlesJSON as {[key: string]: any});
 export default function DuelsTeamSummary({
@@ -27,7 +27,7 @@ export default function DuelsTeamSummary({
     teamGuesses: {[key: string]: any},
     locations: {lat:number,lng:number}[],
     router: any,
-    setDisplayRound: (round: number | "all") => void,
+    setDisplayRound: (round: number | undefined) => void,
 }){
     const teamPlacements = Object.keys(teams).sort((a,b) => {
         if (teamHP[b].length != teamHP[a].length){

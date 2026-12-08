@@ -32,7 +32,7 @@ export default function GameResultPage() {
   const [preloading, setPreloading] = useState<boolean>(true);
 
   const demo = isDemo();
-  const demoAvatar = useSelector((state:any) => state.demoAvatar);
+  const demoAvatar = useSelector((state:any) => state.user.demoColor);
 
   useEffect(() => {
     const getResults = async () => {

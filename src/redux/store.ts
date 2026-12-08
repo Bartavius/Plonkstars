@@ -6,7 +6,7 @@ import gameReducer from './gameSlice';
 import settingsReducer from './settingsSlice';
 import errorReducer from './errorSlice';
 import PartyReducer from './partySlice';
-import demoAvatarReducer from './demoAvatarSlice';
+import userReducer from './userSlice';
 import sessionStorage from 'redux-persist/lib/storage/session';
 
 const gamePersistConfig = {
@@ -19,9 +19,10 @@ const settingsPersistConfig = {
   storage: storage,
 };
 
-const demoAvatarPersistConfig = {
-  key: 'demoAvatar',
+const userPersistConfig = {
+  key: 'user',
   storage: storage,
+  blacklist: ['status'],
 };
 
 const partyPersistConfig = {
@@ -33,7 +34,7 @@ export const store = configureStore({
   reducer: {
     game: persistReducer<any>(gamePersistConfig, gameReducer),
     settings: persistReducer<any>(settingsPersistConfig, settingsReducer),
-    demoAvatar: persistReducer<any>(demoAvatarPersistConfig, demoAvatarReducer),
+    user: persistReducer<any>(userPersistConfig, userReducer),
     party: persistReducer<any>(partyPersistConfig, PartyReducer),
     error: errorReducer,
   },
@@ -47,3 +48,5 @@ export const store = configureStore({
 });
 
 export const persistor = persistStore(store);
+
+export type AppDispatch = typeof store.dispatch;

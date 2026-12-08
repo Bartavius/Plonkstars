@@ -9,6 +9,7 @@ import { FaArrowRight } from "react-icons/fa";
 
 import "./page.css";
 import { isDemo } from "@/utils/auth";
+import { useCurrentUser } from "@/utils/useCurrentUser";
 
 export default function MapLeaderboard({ mapID }: { mapID: string }) {
   const [leaderboard, setLeaderboard] = useState<any[]>();
@@ -20,6 +21,7 @@ export default function MapLeaderboard({ mapID }: { mapID: string }) {
 
   const router = useRouter();
   const demo = isDemo();
+  const { username: currentUsername } = useCurrentUser();
 
   const distanceString = (distance: number) => {
     if (distance < 0) return "N/A";
@@ -43,7 +45,7 @@ export default function MapLeaderboard({ mapID }: { mapID: string }) {
   const getLeaderboard = async () => {
     try {
 
-      const user = demo? {data:{username:"demo"}} : await api.get("/account/avatar");
+      const selfUsername = demo ? "demo" : currentUsername;
 
       const response = await api.get(
         `/map/leaderboard?id=${mapID}&per_page=${resultsPerPage}&page=${page}&nmpz=${NMPZ}`
@@ -59,7 +61,7 @@ export default function MapLeaderboard({ mapID }: { mapID: string }) {
           average_score: row.average_score.toFixed(2),
           average_distance: distanceString(row.average_distance),
           average_time: timeString(row.average_time),
-          style: row.user.username === user.data.username ? "leaderboard-highlight-self-row" : "",
+          style: row.user.username === selfUsername ? "leaderboard-highlight-self-row" : "",
         }))
       );
       setHasNext(page < response.data.pages);
@@ -77,7 +79,7 @@ export default function MapLeaderboard({ mapID }: { mapID: string }) {
 
   useEffect(() => {
     getLeaderboard();
-  }, [page, NMPZ]);
+  }, [page, NMPZ, currentUsername]);
 
   const headers = {
     average_score: "Avg. Score",

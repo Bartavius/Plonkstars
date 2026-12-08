@@ -3,6 +3,7 @@ import ProtectedRoutes from "@/app/ProtectedRoutes";
 import GamePlay from "@/components/game/challenge/gameplay/gameplay";
 import Loading from "@/components/loading";
 import api from "@/utils/api";
+import { useCurrentUser } from "@/utils/useCurrentUser";
 import { useParams } from "next/navigation";
 import { useState, useEffect } from "react";
 import useLiveSocket from "../liveSocket";
@@ -18,7 +19,7 @@ export default function Page() {
   const [lat, setLat] = useState<number>();
   const [lng, setLng] = useState<number>();
   const [canGuess, setCanGuess] = useState<boolean>(true);
-  const [cosmetics, setCosmetics] = useState<any>(null);
+  const { cosmetics, loaded: userLoaded } = useCurrentUser();
   const [popupElement, setPopupElement] = useState<React.ReactNode>();
   const [offset, setOffset] = useState<number>();
   const [loading, setLoading] = useState<boolean>(true);
@@ -44,9 +45,6 @@ export default function Page() {
 
         const offset = await calculateOffset(getRound)
         setOffset(offset);
-
-        const cosmetics = await api.get("/account/avatar");
-        setCosmetics(cosmetics.data.user_cosmetics);
 
         setLoading(false);
         
@@ -86,7 +84,7 @@ export default function Page() {
     functions: socketFunctions,
   })
 
-  if (loading) {
+  if (loading || !userLoaded) {
     return <ProtectedRoutes><Loading /></ProtectedRoutes>;
   }
 

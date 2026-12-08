@@ -2,6 +2,7 @@
 import ProtectedRoutes from "@/app/ProtectedRoutes";
 import Loading from "@/components/loading";
 import api from "@/utils/api";
+import { useCurrentUser } from "@/utils/useCurrentUser";
 import { useParams, useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import useDuelsSocket from "../../duelsSocket";
@@ -19,8 +20,10 @@ export default function DuelsSummaryPage() {
     const [teamHP, setTeamHP] = useState<{[key: string]: any}>({});
     const [loading, setLoading] = useState<boolean>(true);
     const [state, setState] = useState<string>();
-    const [thisUser, setThisUser] = useState<string>("");
+    const { username, loaded: userLoaded } = useCurrentUser();
+    const thisUser = username ?? "";
     const [startHP, setStartHP] = useState<number>(0);
+    const [view, setView] = useState<'team'|'round'>('team');
 
     const params = useParams();
     const id = typeof params.id === "string" ? params.id : "";
@@ -68,16 +71,13 @@ export default function DuelsSummaryPage() {
             });
             setUsers(userMap);
 
-            const thisUser = await api.get("/account/user");
-            setThisUser(thisUser.data.user);
-
             setLoading(false);
         }
         fetchData();
     }, []);
     
     const socket = useDuelsSocket({id,state});
-    if(loading) {
+    if(loading || !userLoaded) {
         return <Loading/>;
     }
     return (
@@ -90,9 +90,13 @@ export default function DuelsSummaryPage() {
                 teamHP={teamHP}
                 teamGuesses={teamGuesses}
                 locations={locations}
+                view={view}
+                setView={setView}
             >
                 <div className="duels-summary-header-container">
-                    <div></div>
+                    <div className="duels-summary-switch-view-wrapper">
+                        <button className="duels-summary-switch-view-button" onClick={() => {setView(view == "team" ? "round" : "team")}}>Switch to {view == "team" ? "Round" : "Team"} View</button>
+                    </div>
                     <div className="duels-summary-header">Game Summary</div>
                     <div className="duels-summary-back-to-party-wrapper">
                         <button className="btn-primary" onClick={() => router.push(`/party`)}>

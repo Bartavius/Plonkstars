@@ -12,6 +12,7 @@ import StreetView from "@/components/maps/Streetview";
 import "@/app/game.css";
 import "./page.css";
 import useSocket from "@/utils/socket";
+import { useCurrentUser } from "@/utils/useCurrentUser";
 import ProtectedRoutes from "@/app/ProtectedRoutes";
 
 interface Location {
@@ -36,7 +37,8 @@ export default function EditMapPage() {
     const [existingBound,setExistingBound] = useState<boolean>(false);
     const [weight, setWeight] = useState<number>();
     const [connected,setConnected] = useState<boolean>(false);
-    const [user,setUser] = useState<any>();
+    const { cosmetics: currentCosmetics } = useCurrentUser();
+    const userCosmetics = currentCosmetics ?? undefined;
     const rectangleClickedRef = useRef(false);
     const MAPID = useParams().id;
     const router = useRouter();
@@ -61,9 +63,6 @@ export default function EditMapPage() {
             const response = await api.get(`/map/bounds?id=${MAPID}`);
             setBounds(response.data);
             setLoading(false);
-
-            const user = await api.get("/account/avatar");
-            setUser(user.data);
         } catch (error) {
             router.push("/map");
         }
@@ -190,7 +189,7 @@ export default function EditMapPage() {
             <div className="overflow-hidden h-full w-full z-0 relative">
                 <div className="navbar-buffer"/>
                 <div className="h-[80vh] w-full z-0">
-                    <MapPreview bounds={bounds} height={80} onSelect={onSelect} selected={selectedBound} user_cosmetics={user?.user_cosmetics}>
+                    <MapPreview bounds={bounds} height={80} onSelect={onSelect} selected={selectedBound} user_cosmetics={userCosmetics}>
                         <MapEvent/>
                         <Rectangle
                             bounds={[[-90,-1000],[90,-180]]}
@@ -206,7 +205,7 @@ export default function EditMapPage() {
                             weight={0}
                             interactive={false}
                         />
-                        {selectedBound && "lat" in selectedBound && "lng" in selectedBound && <MapIcon pos={selectedBound} iconUrl={"/PlonkStarsAvatar.png"} customize={user?.user_cosmetics} iconPercent={1.25}/>}
+                        {selectedBound && "lat" in selectedBound && "lng" in selectedBound && <MapIcon pos={selectedBound} iconUrl={"/PlonkStarsAvatar.png"} customize={userCosmetics} iconPercent={1.25}/>}
                         {selectedBound && "start" in selectedBound && "end" in selectedBound &&
                             <Rectangle
                                 bounds = {[[selectedBound.start.lat,selectedBound.start.lng],[selectedBound.end.lat,selectedBound.end.lng]]}

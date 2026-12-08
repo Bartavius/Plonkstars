@@ -2,6 +2,7 @@
 import { useParams,useRouter } from "next/navigation";
 import useDuelsSocket from "../../duelsSocket";
 import api from "@/utils/api";
+import { useCurrentUser } from "@/utils/useCurrentUser";
 import { useEffect, useState } from "react";
 import ProtectedRoutes from "@/app/ProtectedRoutes";
 import DuelsResults from "@/components/game/duels/results/results";
@@ -22,7 +23,8 @@ export default function DuelsResultsPage() {
     const [roundNumber, setRoundNumber] = useState<number>(0);
     const [teamHP, setTeamHP] = useState<{[key: string]: any}>({});
     const [loading, setLoading] = useState(true);
-    const [thisUser, setThisUser] = useState<string>("");
+    const { username, loaded: userLoaded } = useCurrentUser();
+    const thisUser = username ?? "";
     const [multi, setMulti] = useState<number>(0);
     const [timeOffset, setTimeOffset] = useState<number>(0);
     const [nextRoundTime, setNextRoundTime] = useState<Date>(new Date());
@@ -78,9 +80,6 @@ export default function DuelsResultsPage() {
             });
             setUsers(userMap);
 
-            const thisUser = await api.get("/account/user");
-            setThisUser(thisUser.data.user);
-
             setLoading(false);
         }
         fetchData();
@@ -88,7 +87,7 @@ export default function DuelsResultsPage() {
 
     const socket = useDuelsSocket({id, state: state});
 
-    if (loading) {
+    if (loading || !userLoaded) {
         return <Loading/>
     }
 

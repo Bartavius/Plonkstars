@@ -10,8 +10,9 @@ import FaceSelection from "./selection/face";
 import { CosmeticProps } from "@/types/cosmetics/CosmeticProps";
 import { isDemo } from "@/utils/auth";
 import { useDispatch, useSelector } from "react-redux";
-import { setColor } from "@/redux/demoAvatarSlice";
 import { useRouter } from "next/navigation";
+import { setCosmetics as setUserCosmetics, setDemoColor } from "@/redux/userSlice";
+import { useCurrentUser } from "@/utils/useCurrentUser";
 
 
 enum Tabs {
@@ -30,7 +31,7 @@ export default function AvatarCustom({
   setMessage: (message: React.ReactNode) => void;
   setType: (type: string) => void;
 }) {
-  const userDemoAvatar = {...useSelector((state:any) => state.demoAvatar), face: null, body: null, hat: null};
+  const userDemoAvatar = {...useSelector((state:any) => state.user.demoColor), face: null, body: null, hat: null};
   const [userIconDefault, setUserIconDefault] = useState<UserIconCosmetics>({
     ...userDemoAvatar,
   });
@@ -42,12 +43,13 @@ export default function AvatarCustom({
   const [selectedTab, setSelectedTab] = useState<Tabs>(Tabs.COLORS);
 
   const demo = isDemo();
+  const { cosmetics: equipped, loaded: userLoaded } = useCurrentUser();
   const dispatch = useDispatch();
   const router = useRouter();
   const saveAvatarChanges = async () => {
     if (demo) {
       if(userIcon.face == null && userIcon.body === null && userIcon.hat === null){
-        dispatch(setColor(userIcon));
+        dispatch(setDemoColor(userIcon));
         setType('success');
         setMessage("Avatar changes saved");
       }
@@ -58,6 +60,7 @@ export default function AvatarCustom({
     }else{
       try {
         const response = await api.put("/cosmetics/customize", userIcon);
+        dispatch(setUserCosmetics(userIcon));
         setType('success');
         setMessage(response.data.message);
       } catch (error: any) {
@@ -130,40 +133,24 @@ export default function AvatarCustom({
       setHatsOwned(data.owned_hats);
     };
 
-    const fetchEquippedCosmetics = async () => {
-      try {
-        let data;
-        if (demo) {
-          data = userDemoAvatar;
-        } else {
-          const response = await api.get("/account/avatar");
-          data = response.data.user_cosmetics;
-        }
-        
-        setUserIconDefault({
-          hue: data.hue,
-          saturation: data.saturation,
-          brightness: data.brightness,
-          face: data.face,
-          body: data.body,
-          hat: data.hat,
-        });
-        setUserIcon({
-          hue: data.hue,
-          saturation: data.saturation,
-          brightness: data.brightness,
-          face: data.face,
-          body: data.body,
-          hat: data.hat,
-        });
-        setLoading(false);
-      } catch (error) {
-        console.error("Error fetching user cosmetics:", error);
-      }
-    };
-    fetchEquippedCosmetics();
     fetchCosmetics();
   }, []);
+
+  useEffect(() => {
+    // initialise the editor once the current user's equipped cosmetics are available
+    if (!loading || !userLoaded || !equipped) return;
+    const initial = {
+      hue: equipped.hue,
+      saturation: equipped.saturation,
+      brightness: equipped.brightness,
+      face: equipped.face,
+      body: equipped.body,
+      hat: equipped.hat,
+    };
+    setUserIconDefault(initial);
+    setUserIcon(initial);
+    setLoading(false);
+  }, [loading, userLoaded, equipped]);
 
         // TODO: user face/body/hat is not being queried properly here
 
@@ -174,31 +161,42 @@ export default function AvatarCustom({
   return (
     <div className="settings-box">
       <div className="settings-label">Avatar Customization</div>
-      <div className="mb-4 text-center text-sm font-semibold text-gray-600">
-        To buy cosmetics, go to the <a className="link" onClick={() => router.push("/shop")}>Shop</a> page.
-      </div>
+      {!demo && (
+        <div className="mb-4 text-center text-sm font-semibold text-gray-600">
+          To buy cosmetics, go to the <a className="link" onClick={() => router.push("/shop")}>Shop</a> page.
+        </div>
+      )}
       <div className="avatar-customizer-container">
         <div className="avatar-preview">
           <UserIcon data={userIcon} className="avatar-icon" />
         </div>
         <div className="avatar-customizer p-2 rounded-lg">
           <div className="flex justify-center">
-            {tabNames.map((tab) => (
-              <button
-                key={tab}
-                className={`sm:mx-0 sm:px-2 sm:py-1 sm:text-sm md:px-4 md:py-2 mx-1 bg-red md:text-md md:bold transition-colors duration-200 rounded-t-lg outline outline-2 ${
-                  selectedTab === tab
-                    ? "outline-red-200 border-transparent text-red-200 hover:text-red-100 hover:outline-red-100"
-                    : "outline-red text-red font-extrabold !bg-red-200"
-                }`}
-                onClick={() => setSelectedTab(tab)}
-              >
-                {tab.charAt(0).toUpperCase() + tab.slice(1)}
-              </button>
-            ))}
+            {tabNames.map((tab) => {
+              const locked = demo && tab !== Tabs.COLORS;
+              return (
+                <button
+                  key={tab}
+                  aria-disabled={locked}
+                  title={locked ? "Log in to use other cosmetics" : undefined}
+                  className={`sm:mx-0 sm:px-2 sm:py-1 sm:text-sm md:px-4 md:py-2 mx-1 bg-red md:text-md md:bold transition-all duration-200 rounded-t-lg outline outline-2 ${
+                    locked
+                      ? "outline-red text-red font-extrabold !bg-red-200 opacity-50 grayscale cursor-not-allowed hover:blur-[1px]"
+                      : selectedTab === tab
+                      ? "outline-red-200 border-transparent text-red-200 hover:text-red-100 hover:outline-red-100"
+                      : "outline-red text-red font-extrabold !bg-red-200"
+                  }`}
+                  onClick={() => {
+                    if (!locked) setSelectedTab(tab);
+                  }}
+                >
+                  {tab.charAt(0).toUpperCase() + tab.slice(1)}
+                </button>
+              );
+            })}
           </div>
 
-          <div className="flex w-full bg-red rounded-lg p-3 max-h-[70vh]">
+          <div className={`flex w-full bg-red rounded-lg p-3 ${selectedTab === Tabs.COLORS ? "" : "max-h-[70vh] overflow-y-auto"}`}>
             {renderTabContent(selectedTab)}
           </div>
 

@@ -1,6 +1,7 @@
 'use client';
 import { setError } from "@/redux/errorSlice";
 import { logout } from "@/utils/auth";
+import { clearUser } from "@/redux/userSlice";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useEffect } from "react"
 import { useDispatch } from "react-redux"
@@ -15,6 +16,7 @@ export default function Logout() {
 
     useEffect(() => {
         logout();
+        dispatch(clearUser());
         if (error){
             dispatch(setError(error))
         }

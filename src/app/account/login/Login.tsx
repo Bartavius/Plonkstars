@@ -8,11 +8,13 @@ import { useRouter } from "next/navigation";
 import { Sigmar } from "next/font/google";
 import { clearBlockedURL, clearError } from '@/redux/errorSlice';
 import { isAuthenticated,isDemo,login } from '@/utils/auth';
+import { clearUser, fetchCurrentUser } from '@/redux/userSlice';
+import type { AppDispatch } from '@/redux/store';
 
 const sigmar = Sigmar({ subsets: ["latin"], weight: "400" });
 
 const Login: React.FC = () => {
-    const dispatch = useDispatch();
+    const dispatch = useDispatch<AppDispatch>();
     const router = useRouter();
     
     const isAuth = isAuthenticated();
@@ -51,6 +53,8 @@ const Login: React.FC = () => {
                 
                 const token = response.data.token;
                 login(token);
+                dispatch(clearUser());
+                dispatch(fetchCurrentUser());
                 router.push(blockedURL)
             }
         } catch (err: any) {
@@ -132,6 +136,7 @@ const Login: React.FC = () => {
                     onClick={(e) => {
                         e.preventDefault();
                         login('demo');
+                        dispatch(clearUser());
                         router.push('/');
                     }}
                     className={`${sigmar.className} form-button-general ${buttonEnabled? `form-button-selected` : `form-button-not-selected`} w-full`}

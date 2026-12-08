@@ -9,6 +9,9 @@ import { useEffect, useState } from "react";
 import { FaQuestionCircle } from "react-icons/fa";
 import ProtectedRoutes from "@/app/ProtectedRoutes";
 import { useRouter } from "next/navigation";
+import { useDispatch } from "react-redux";
+import { setCoins as setUserCoins } from "@/redux/userSlice";
+import { useCurrentUser } from "@/utils/useCurrentUser";
 
 export default function Page() {
   const [message, _setMessage] = useState<React.ReactNode>();
@@ -23,19 +26,14 @@ export default function Page() {
     setUpdate((prev) => prev + 1);
   };
 
-  const [coins, setCoins] = useState(0);
-  useEffect(() => {
-    const fetchCoins = async () => {
-      const { data } = await api.get("/account/coins");
-      setCoins(data.coins);
-    };
-    fetchCoins();
-  }, [response]);
+  const dispatch = useDispatch();
+  const { coins: userCoins } = useCurrentUser();
+  const coins = userCoins ?? 0;
 
   const buyCrate = async (name: string) => {
     try {
       const response = await api.post("/cosmetics/crates/buy", {crate:name});
-      setCoins(response.data.coins);
+      dispatch(setUserCoins(response.data.coins));
       setResponse(response.data);
       setType("success");
       setUpdate((prev) => prev + 1);

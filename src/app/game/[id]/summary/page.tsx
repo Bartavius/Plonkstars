@@ -36,7 +36,7 @@ export default function SummaryPage() {
   const challengeLink = `${window.location.origin}/game/${params.id}/challenge`;
 
   const demo = isDemo();
-  const demoAvatar = useSelector((state: any) => state.demoAvatar);
+  const demoAvatar = useSelector((state: any) => state.user.demoColor);
 
 
   const startNewGame = async () => {

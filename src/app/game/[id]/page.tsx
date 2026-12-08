@@ -5,6 +5,7 @@ import Loading from "@/components/loading";
 import calculateOffset from "@/components/time";
 import api from "@/utils/api";
 import { isDemo } from "@/utils/auth";
+import { useCurrentUser } from "@/utils/useCurrentUser";
 import { useRouter,useParams } from "next/navigation";
 import { useState, useEffect, use } from "react";
 import { useSelector } from "react-redux";
@@ -15,14 +16,14 @@ export default function Page() {
   const [loading, setLoading] = useState<boolean>(true);
   const [userLat, setUserLat] = useState<number|undefined>(undefined);
   const [userLng, setUserLng] = useState<number|undefined>(undefined);
-  const [cosmetics, setCosmetics] = useState<any>();
+  const { cosmetics, loaded: userLoaded } = useCurrentUser();
   const [score, setScore] = useState<number>(0);
 
   const router = useRouter();
   const params = useParams();
   const id = params.id;
   const demo = isDemo();
-  const demoAvatar = useSelector((state:any) => state.demoAvatar);
+  const demoAvatar = useSelector((state:any) => state.user.demoColor);
 
   async function pushCorrect(data:any){
     if (data.state === "RESULTS") {
@@ -63,15 +64,6 @@ export default function Page() {
         const offset = await calculateOffset(getRound);
         setOffset(offset);
 
-        
-        if(demo){
-          setCosmetics(demoAvatar);
-        }
-        else{
-          const cosmetics = await api.get("/account/avatar");
-          setCosmetics(cosmetics.data.user_cosmetics);
-        }
-
         setLoading(false);
       } catch (err: any) {
         console.log(err);
@@ -86,7 +78,7 @@ export default function Page() {
     fetchLocation();
   }, []);
 
-  if (loading) {
+  if (loading || !userLoaded) {
     return <ProtectedRoutes allowDemo={true}><Loading /></ProtectedRoutes>;
   }
 

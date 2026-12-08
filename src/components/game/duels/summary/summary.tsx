@@ -1,11 +1,11 @@
 "use client";
 import DuelsMapResult from "@/components/maps/DuelsMapResults";
 import { useRouter } from "next/navigation";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import "./summary.css";
 import DuelsTeamBox from "./teamSummary/teamBox";
 import DuelsTeamSummary from "./teamSummary/teamSummary";
-import DuelsRoundSummary from "./roundSummary";
+import DuelsRoundSummary from "./roundSummary/roundSummary";
 
 export default function DuelsSummary({
     users,
@@ -15,6 +15,8 @@ export default function DuelsSummary({
     startHP,
     teamGuesses,
     locations,
+    view,
+    setView,
     children,
 }:{
     users: {[key: string]: any},
@@ -24,6 +26,8 @@ export default function DuelsSummary({
     startHP: number,
     teamGuesses: {[key: string]: any},
     locations: {lat:number,lng:number}[],
+    view: "team" | "round",
+    setView: (value: "team" | "round") => void,
     children?: any,
 }){
     const router = useRouter();
@@ -70,7 +74,7 @@ export default function DuelsSummary({
 
     const [displayedGuesses, setDisplayedGuesses] = useState<{[key: string]: any}>(teamGuesses);
     const [displayedLocations, setDisplayedLocations] = useState<{lat:number,lng:number}[]>(locations);
-    const [displayRound, setDisplayRound] = useState<number | "all">("all");
+    const [displayRound, setDisplayRound] = useState<number>(1);
 
     function getColor(color: number) {
         return `#${color.toString(16).padStart(6, "0")}`
@@ -105,14 +109,14 @@ export default function DuelsSummary({
         }
     }
 
-    function selectRound(round: number | "all"){
+    function selectRound(round: number | undefined){
         if(round != displayRound){
             router.push("#duels-map-summary");
         }
-        if (round === "all"){
+        if (round === undefined){
             setDisplayedGuesses(teamGuesses);
             setDisplayedLocations(locations);
-            setDisplayRound("all");
+            setView('team');
         }
         else{
             const newGuesses: {[key: string]: any} = {};
@@ -124,8 +128,18 @@ export default function DuelsSummary({
             setDisplayedGuesses(newGuesses);
             setDisplayedLocations([locations[round]]);
             setDisplayRound(round);
+            setView('round');
         }
     }
+
+    useEffect(() => {
+        if (view == "team"){
+            selectRound(undefined);
+        }
+        else{
+            selectRound(displayRound);
+        }
+    }, [view]);
 
     return (
         <div>
@@ -136,21 +150,32 @@ export default function DuelsSummary({
                     teams={teams}
                     users={users}
                     createTooltips={createTooltips}
-                    showRound={displayRound === "all"}
+                    showRound={displayRound === undefined}
                 />
             </div>
-            {children}
-            <DuelsTeamSummary 
-                users={users}
-                thisUser={thisUser}
-                teams={teams}
-                teamHP={teamHP}
-                startHP={startHP}
-                teamGuesses={teamGuesses}
-                locations={locations}
-                router={router}
-                setDisplayRound={selectRound}
-            />
+            <div className="relative">
+                {children}
+                <div>
+                    {view === "team" ?
+                    <DuelsTeamSummary 
+                        users={users}
+                        thisUser={thisUser}
+                        teams={teams}
+                        teamHP={teamHP}
+                        startHP={startHP}
+                        teamGuesses={teamGuesses}
+                        locations={locations}
+                        router={router}
+                        setDisplayRound={selectRound}
+                    /> : 
+                    <DuelsRoundSummary 
+                        teamGuesses={teamGuesses}
+                        round={displayRound}
+                        setDisplayRound={selectRound}
+                    />
+                    }
+                </div>
+            </div>
         </div>
     )
 }

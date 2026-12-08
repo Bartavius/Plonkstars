@@ -93,6 +93,8 @@
 /* Right side - Controls */
 .color-controls {
   flex: 1;
+  width: 100%;
+  min-width: 0;
   display: flex;
   flex-direction: column;
   gap: 16px;
@@ -212,7 +214,8 @@
 
 .slider-wrapper {
   position: relative;
-  width: 100%;
+  flex: 1;
+  min-width: 0;
   height: 32px;
 }
 
