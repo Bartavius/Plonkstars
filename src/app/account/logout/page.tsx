@@ -1,31 +1,32 @@
-'use client';
-import { setError } from "@/redux/errorSlice";
-import { logout } from "@/utils/auth";
-import { clearUser } from "@/redux/userSlice";
+"use client";
 import { useRouter, useSearchParams } from "next/navigation";
-import { useEffect } from "react"
-import { useDispatch } from "react-redux"
+import { useEffect } from "react";
+import { useDispatch } from "react-redux";
+
+import { logout } from "@/features/auth/services/session";
+import { setError } from "@/store/error-slice";
+import { clearUser } from "@/store/user-slice";
 
 export default function Logout() {
-    const searchParams = useSearchParams();
-    const dispatch = useDispatch();
-    const router = useRouter();
+  const searchParams = useSearchParams();
+  const dispatch = useDispatch();
+  const router = useRouter();
 
-    const error = searchParams.get("error");
-    const redirectLink = searchParams.get("redirect");
+  const error = searchParams.get("error");
+  const redirectLink = searchParams.get("redirect");
 
-    useEffect(() => {
-        logout();
-        dispatch(clearUser());
-        if (error){
-            dispatch(setError(error))
-        }
-        redirectLink? router.push(redirectLink): router.push("/");
-    }, [dispatch])
+  useEffect(() => {
+    logout();
+    dispatch(clearUser());
+    if (error) {
+      dispatch(setError(error));
+    }
+    redirectLink ? router.push(redirectLink) : router.push("/");
+  }, [dispatch]);
 
-    return (
-        <div className="flex items-center justify-center min-h-screen text-white">
-            Logging you out...
-        </div>
-    )
+  return (
+    <div className="flex items-center justify-center min-h-screen text-white">
+      Logging you out...
+    </div>
+  );
 }
