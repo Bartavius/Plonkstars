@@ -32,10 +32,34 @@ interface ResultsProps {
   roundNumber: number;
   correct: LatLng;
   centerText?: React.ReactNode;
+  allowAddLocation?: boolean;
+  // Lifts part of the screen above a page overlay to point it out.
+  highlight?: "score" | "scores" | "next";
+  // Called after the Show/Hide Scores button toggles, with the new open state.
+  onToggleScores?: (open: boolean) => void;
+  // Grays out the Show/Hide Scores button.
+  scoresDisabled?: boolean;
 }
 
-function Results({ onClick, this_user, users, roundNumber, correct, centerText }: ResultsProps) {
+function Results({
+  onClick,
+  this_user,
+  users,
+  roundNumber,
+  correct,
+  centerText,
+  allowAddLocation = true,
+  highlight,
+  onToggleScores,
+  scoresDisabled = false,
+}: ResultsProps) {
   const [open, setOpen] = useState(false);
+
+  function toggleScores() {
+    setOpen(!open);
+    onToggleScores?.(!open);
+  }
+
   const [update, setUpdate] = useState<number>(0);
   const [message, _setMessage] = useState<React.ReactNode>();
   const [messageType, setMessageType] = useState<string>();
@@ -97,7 +121,7 @@ function Results({ onClick, this_user, users, roundNumber, correct, centerText }
       <Popup update={update} type={messageType}>
         {message}
       </Popup>
-      <div className="absolute w-full">
+      <div className={`absolute w-full ${highlight === "score" ? "game-lifted" : ""}`}>
         <GamePanel
           display={[
             { key: "SCORE", value: thisUser.score.toString() },
@@ -124,16 +148,22 @@ function Results({ onClick, this_user, users, roundNumber, correct, centerText }
       <div className="game-footer w-full">
         <div className="grid grid-cols-3 gap-4 w-full">
           <div className="flex justify-between items-center">
-            <ScoreAccordion open={open} guesses={users} className="absolute" user={this_user} />
+            <ScoreAccordion
+              open={open}
+              guesses={users}
+              className={`absolute ${highlight === "scores" ? "game-lifted" : ""}`}
+              user={this_user}
+            />
 
             <button
-              className="accordion-toggle dark-hover-button gray-disabled"
-              onClick={() => setOpen(!open)}
+              className={`accordion-toggle dark-hover-button gray-disabled ${highlight === "scores" ? "game-button-highlighted" : ""}`}
+              onClick={toggleScores}
+              disabled={scoresDisabled}
             >
               <FaMedal />
               {open ? "Hide" : "Show"} Scores
             </button>
-            <div className="text-center">
+            <div className={`text-center ${highlight === "score" ? "game-highlighted" : ""}`}>
               <div>
                 <b className="text-2xl">{thisUser.guess.score}</b>
               </div>
@@ -144,7 +174,11 @@ function Results({ onClick, this_user, users, roundNumber, correct, centerText }
           </div>
           <div className="game-footer-element w-full">
             {centerText ?? (
-              <button onClick={onClick} style={{ zIndex: 2 }} className="game-button">
+              <button
+                onClick={onClick}
+                style={highlight === "next" ? undefined : { zIndex: 2 }}
+                className={`game-button ${highlight === "next" ? "game-button-highlighted" : ""}`}
+              >
                 <b>Next Round</b>
               </button>
             )}
@@ -152,7 +186,9 @@ function Results({ onClick, this_user, users, roundNumber, correct, centerText }
           <div className="flex justify-between items-center">
             {userDistance !== undefined && (
               <div>
-                <div className="text-center inline">
+                <div
+                  className={`text-center inline-block ${highlight === "score" ? "game-highlighted" : ""}`}
+                >
                   <div>
                     <b className="text-2xl">
                       {userDistance.userDistance} {userDistance.units}
@@ -165,9 +201,11 @@ function Results({ onClick, this_user, users, roundNumber, correct, centerText }
               </div>
             )}
             {thisUser.guess.distance === undefined && <b className="text-2xl">Timed Out</b>}
-            <button className="btn-primary mr-4" onClick={() => setIsModalOpen(true)}>
-              <span>Add Location to Your Maps</span>
-            </button>
+            {allowAddLocation && (
+              <button className="btn-primary mr-4" onClick={() => setIsModalOpen(true)}>
+                <span>Add Location to Your Maps</span>
+              </button>
+            )}
           </div>
         </div>
       </div>

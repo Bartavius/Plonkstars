@@ -1,0 +1,21 @@
+.tutorial-welcome-title {
+  font-size: clamp(2.5rem, 7vw, 4.5rem);
+  line-height: 1.1;
+  color: var(--plonk-stars-white);
+  text-shadow: 0 4px 24px rgba(0, 0, 0, 0.6);
+}
+
+.tutorial-welcome-divider {
+  width: 64px;
+  height: 4px;
+  border-radius: 2px;
+  background-color: var(--plonk-stars-red);
+}
+
+.tutorial-welcome-subtitle {
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: rgba(235, 235, 235, 0.75);
+}

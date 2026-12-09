@@ -20,6 +20,19 @@
   cursor: crosshair;
 }
 
+/* Lifts the guessing map above the tutorial overlay (z-index 1100) to point it out. */
+.game-map-highlighted {
+  z-index: 1200;
+}
+
+.game-map-highlighted .game-map-wrapper {
+  opacity: 1;
+  border-radius: 4px;
+  box-shadow:
+    0 0 0 3px var(--plonk-stars-red),
+    0 0 32px rgba(220, 80, 75, 0.6);
+}
+
 .leaflet-control-attribution {
   font-size: 0.35rem !important;
 }

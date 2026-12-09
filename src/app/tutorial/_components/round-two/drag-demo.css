@@ -1,0 +1,126 @@
+/* Hand travels 200px left-to-right across a 240px wide strip. */
+.drag-demo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  align-self: center;
+  margin-top: 8px;
+}
+
+.drag-demo-track {
+  position: relative;
+  width: 240px;
+  height: 48px;
+}
+
+.drag-demo-arrow {
+  width: 24px;
+  height: 24px;
+  color: rgba(235, 235, 235, 0.7);
+}
+
+.drag-demo-arrow-left {
+  animation: drag-demo-nudge-left 1.25s ease-in-out infinite;
+}
+
+.drag-demo-arrow-right {
+  animation: drag-demo-nudge-right 1.25s ease-in-out infinite;
+}
+
+@keyframes drag-demo-nudge-left {
+  50% {
+    transform: translateX(-4px);
+  }
+}
+
+@keyframes drag-demo-nudge-right {
+  50% {
+    transform: translateX(4px);
+  }
+}
+
+.drag-demo-hand {
+  position: absolute;
+  top: 8px;
+  left: 4px;
+  width: 32px;
+  height: 32px;
+  color: var(--plonk-stars-white);
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.6));
+  animation: drag-demo-hand 2.5s ease-in-out infinite;
+}
+
+.drag-demo-hand svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.drag-demo-hand-open {
+  animation: drag-demo-open 2.5s step-end infinite;
+}
+
+.drag-demo-hand-grab {
+  opacity: 0;
+  animation: drag-demo-grab 2.5s step-end infinite;
+}
+
+@keyframes drag-demo-hand {
+  0% {
+    opacity: 0;
+    transform: translateX(0) scale(1);
+  }
+  12% {
+    opacity: 1;
+    transform: translateX(0) scale(1);
+  }
+  22% {
+    transform: translateX(0) scale(0.85);
+  }
+  72% {
+    transform: translateX(200px) scale(0.85);
+  }
+  80% {
+    opacity: 1;
+    transform: translateX(200px) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translateX(200px) scale(1);
+  }
+}
+
+/* Open hand except while dragging (22%–76%). */
+@keyframes drag-demo-open {
+  0% {
+    opacity: 1;
+  }
+  22% {
+    opacity: 0;
+  }
+  76% {
+    opacity: 1;
+  }
+}
+
+@keyframes drag-demo-grab {
+  0% {
+    opacity: 0;
+  }
+  22% {
+    opacity: 1;
+  }
+  76% {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .drag-demo-arrow,
+  .drag-demo-hand,
+  .drag-demo-hand-open,
+  .drag-demo-hand-grab {
+    animation: none;
+  }
+}

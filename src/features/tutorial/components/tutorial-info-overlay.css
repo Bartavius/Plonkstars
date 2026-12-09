@@ -1,0 +1,48 @@
+.tutorial-info-eyebrow {
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--plonk-stars-red);
+}
+
+.tutorial-info-title {
+  font-size: clamp(2rem, 5vw, 3rem);
+  line-height: 1.15;
+  color: var(--plonk-stars-white);
+  text-shadow: 0 4px 24px rgba(0, 0, 0, 0.6);
+}
+
+.tutorial-info-body {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-width: 36rem;
+  text-align: left;
+  margin-top: 8px;
+  font-size: 18px;
+  line-height: 1.5;
+  color: rgba(235, 235, 235, 0.8);
+}
+
+/* The overlay sizes to its content, so the width is set against the viewport (minus padding). */
+.tutorial-info-body-wide {
+  max-width: none;
+  width: min(60rem, calc(100vw - 48px));
+}
+
+.tutorial-info-body strong {
+  color: var(--plonk-stars-white);
+}
+
+.tutorial-info-body ul {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding-left: 24px;
+  list-style: disc;
+}
+
+.tutorial-info-body li::marker {
+  color: var(--plonk-stars-red);
+}

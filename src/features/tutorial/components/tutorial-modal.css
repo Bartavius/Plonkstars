@@ -1,0 +1,38 @@
+.modal-window.tutorial-modal-window {
+  width: min(90%, 480px);
+}
+
+.tutorial-modal {
+  text-align: center;
+}
+
+.tutorial-title {
+  font-size: 30px;
+  font-weight: bold;
+  margin-bottom: 10px;
+}
+
+.tutorial-description {
+  font-size: 16px;
+  color: var(--lightest-blue);
+  margin-bottom: 20px;
+}
+
+.tutorial-actions {
+  display: flex;
+  gap: 12px;
+}
+
+.tutorial-actions button {
+  flex: 1;
+}
+
+.tutorial-actions .tutorial-skip-btn {
+  background-color: gray;
+}
+
+.tutorial-img {
+  width: 100%;
+  border-radius: 10px;
+  margin-bottom: 12px;
+}

@@ -1,8 +1,8 @@
 "use client";
 
 import Link from "next/link";
-import { useRouter } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useRouter, useSearchParams } from "next/navigation";
+import { Suspense, useEffect, useState } from "react";
 import { FaQuestionCircle } from "react-icons/fa";
 import { FaMagnifyingGlass } from "react-icons/fa6";
 import { useDispatch } from "react-redux";
@@ -10,6 +10,7 @@ import { useDispatch } from "react-redux";
 import "@/app/game.css";
 import { Modal } from "@/components/primitives/modal";
 import { ProtectedRoutes } from "@/features/auth/components/protected-routes";
+import { TutorialModal } from "@/features/tutorial/components/tutorial-modal";
 import { MapSearch } from "@/features/maps/components/map-search";
 import { Popup } from "@/components/primitives/popup";
 import { UserInput } from "@/components/primitives/user-input";
@@ -24,12 +25,15 @@ import { getErrorResponse } from "@/services/api-error";
 
 import { Daily } from "./_components/daily";
 import { HowToPlayModal } from "./_components/how-to-play-modal";
+import { MapPickIntroOverlay } from "./_components/map-pick-intro-overlay";
+import { MapRecommendIntroOverlay } from "./_components/map-recommend-intro-overlay";
 import { Multiplayer } from "./_components/multiplayer";
 import type { GameRules } from "./_types/game-rules";
 import type { GameSettings } from "./_types/game-settings";
 
-export default function Game() {
+function Game() {
   const router = useRouter();
+  const searchParams = useSearchParams();
   const dispatch = useDispatch();
 
   const lastSetting = useAppSelector((state) => state.game);
@@ -43,6 +47,10 @@ export default function Game() {
   const [rulesConfig, setRulesConfig] = useState<RuleConfig[]>();
   const [rules, setRules] = useState<GameRules>(lastSetting);
   const [isHowToPlayOpen, setIsHowToPlayOpen] = useState(false);
+  const [fromTutorial] = useState(() => searchParams.get("intro") === "maps");
+  const [mapIntro, setMapIntro] = useState<"pick" | "recommend" | undefined>(
+    fromTutorial ? "pick" : undefined,
+  );
 
   function setError(error: string) {
     setError_(error);
@@ -114,6 +122,11 @@ export default function Game() {
     setMapName(name);
   };
 
+  const endMapIntro = () => {
+    setMapIntro(undefined);
+    router.replace("/game");
+  };
+
   if (!rules.map_id || !rulesConfig) {
     return (
       <ProtectedRoutes allowDemo={true}>
@@ -133,10 +146,15 @@ export default function Game() {
               <div className="mb-4 relative">
                 <div className="block mb-2 text-white">Map Name</div>
                 <button
-                  className="game-setup-btn w-full py-2 rounded-lg font-semibold"
+                  className={`game-setup-btn w-full py-2 rounded-lg font-semibold ${
+                    mapIntro === "pick" ? "game-button-highlighted" : ""
+                  }`}
                   disabled={loading}
                   onClick={() => {
                     !loading && setIsModalOpen(true);
+                    if (mapIntro === "pick") {
+                      setMapIntro("recommend");
+                    }
                   }}
                 >
                   <FaMagnifyingGlass className="inline" /> {mapName}
@@ -199,8 +217,27 @@ export default function Game() {
             </button>
           </div>
         )}
+        {!fromTutorial && <TutorialModal />}
+        {mapIntro === "pick" && <MapPickIntroOverlay />}
+        {mapIntro === "recommend" && (
+          <MapRecommendIntroOverlay
+            onContinue={endMapIntro}
+            onSelect={(id, name) => {
+              addMap(id, name);
+              endMapIntro();
+            }}
+          />
+        )}
         <HowToPlayModal onClose={() => setIsHowToPlayOpen(false)} open={isHowToPlayOpen} />
       </div>
     </ProtectedRoutes>
+  );
+}
+
+export default function GamePage() {
+  return (
+    <Suspense>
+      <Game />
+    </Suspense>
   );
 }

@@ -1,0 +1,25 @@
+.summary-container {
+  width: 100dvw;
+  height: 100dvh;
+}
+
+.button-icon {
+  font-size: 1rem;
+  margin-right: 0.5rem;
+}
+
+.summary-leaderboard-button {
+  background-color: var(--leaderboard-yellow);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: row;
+  font-size: 1rem;
+  font-weight: 700;
+  color: white;
+  padding-left: 1.5rem;
+  padding-right: 1.5rem;
+  border-radius: 1rem;
+  margin-right: 0.25rem;
+  margin-left: 0.25rem;
+}

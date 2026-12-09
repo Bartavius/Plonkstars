@@ -66,6 +66,9 @@ const userSlice = createSlice({
     setCoins(state, action: PayloadAction<number>) {
       state.coins = action.payload;
     },
+    setIsNew(state, action: PayloadAction<boolean>) {
+      state.isNew = action.payload;
+    },
     setDemoColor(state, action: PayloadAction<DemoColor>) {
       const { hue, saturation, brightness } = action.payload;
       state.demoColor = { hue, saturation, brightness };
@@ -92,7 +95,7 @@ const userSlice = createSlice({
   },
 });
 
-export const { setCosmetics, setCoins, setDemoColor, clearUser } = userSlice.actions;
+export const { setCosmetics, setCoins, setIsNew, setDemoColor, clearUser } = userSlice.actions;
 
 export const userReducer = userSlice.reducer;
 

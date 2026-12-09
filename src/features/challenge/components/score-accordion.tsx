@@ -1,9 +1,9 @@
-import { Table } from "@/components/primitives/table";
-import { UserIcon } from "@/features/user/components/user-icon";
+import { formatDistance, formatTime } from "@/features/challenge/lib/format-guess";
 import type { RoundResultUser } from "@/features/challenge/types/round-results";
+import { UserIcon } from "@/features/user/components/user-icon";
 
 import "./results.css";
-import { ScoreBox } from "./score-box";
+
 interface ScoreAccordionProps {
   open: boolean;
   className?: string;
@@ -12,33 +12,49 @@ interface ScoreAccordionProps {
 }
 
 function ScoreAccordion({ open, className = "", guesses, user }: ScoreAccordionProps) {
-  const headers = {
-    total: "Total",
-    guess: "Guess",
-  };
-
-  const data = guesses.map((guess) => {
-    return {
-      total: <ScoreBox data={guess} />,
-      guess: <ScoreBox data={guess.guess} />,
-      heading: (
-        <div className="round-rank-box">
-          <div className="round-rank-number-text">
-            #{guess.rank}
-            <UserIcon data={guess.user.user_cosmetics} className="round-leaderboard-avatar" />
-          </div>
-
-          <div className="round-user-name-text">{guess.user.username}</div>
-        </div>
-      ),
-      style: guess.user.username === user && "round-highlight-self-row",
-    };
-  });
   return (
     <div className={`${className} leaderboard-accordion`}>
       {open && (
-        <div className="accordion-content">
-          <Table data={data} headers={headers} rowHeader="heading" className="w-full" />
+        <div className="scoreboard">
+          <div className="scoreboard-grid scoreboard-header" aria-hidden="true">
+            <span />
+            <span>Player</span>
+            <span className="scoreboard-right">Round</span>
+            <span className="scoreboard-right">Total</span>
+          </div>
+          <ol className="scoreboard-rows">
+            {guesses.map((guess) => {
+              const isSelf = guess.user.username === user;
+              return (
+                <li
+                  key={guess.user.username}
+                  className={`scoreboard-grid scoreboard-row${isSelf ? " scoreboard-row-self" : ""}`}
+                >
+                  <span className={`scoreboard-rank scoreboard-rank-${guess.rank}`}>
+                    {guess.rank}
+                  </span>
+                  <div className="scoreboard-player">
+                    <UserIcon data={guess.user.user_cosmetics} className="scoreboard-avatar" />
+                    <span className="scoreboard-name" title={guess.user.username}>
+                      {guess.user.username}
+                    </span>
+                    {isSelf && <span className="scoreboard-you">You</span>}
+                  </div>
+                  <div className="scoreboard-right">
+                    <div className="scoreboard-round-score">
+                      {guess.guess.score.toLocaleString()}
+                    </div>
+                    <div className="scoreboard-meta">
+                      {formatDistance(guess.guess.distance)} · {formatTime(guess.guess.time)}
+                    </div>
+                  </div>
+                  <div className="scoreboard-right scoreboard-total">
+                    {guess.score.toLocaleString()}
+                  </div>
+                </li>
+              );
+            })}
+          </ol>
         </div>
       )}
     </div>

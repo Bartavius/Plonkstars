@@ -35,6 +35,17 @@ interface GamePlayProps {
   rightFooter?: React.ReactNode;
   onPlonk?: (lat: number, lng: number) => void;
   offset?: number;
+  pitch?: number;
+  hideMap?: boolean;
+  // Lifts the map and submit button above a page overlay to point them out.
+  highlightGuessControls?: boolean;
+  // Lifts the Back To Start button above a page overlay, with a bouncing arrow pointing at it.
+  highlightBackToStart?: boolean;
+  timerPaused?: boolean;
+  highlightTimer?: boolean;
+  hideBackToStart?: boolean;
+  saveGuess?: (lat: number, lng: number) => Promise<void> | void;
+  savePlonk?: (lat: number, lng: number) => Promise<void> | void;
 }
 
 function GamePlay({
@@ -55,6 +66,15 @@ function GamePlay({
   onPlonk,
   offset = 0,
   cosmetics,
+  saveGuess,
+  savePlonk,
+  pitch,
+  hideMap = false,
+  highlightGuessControls = false,
+  highlightBackToStart = false,
+  timerPaused = false,
+  highlightTimer = false,
+  hideBackToStart = false,
 }: GamePlayProps) {
   const [lat, setLat] = useState<number | undefined>(userLat);
   const [lng, setLng] = useState<number | undefined>(userLng);
@@ -64,6 +84,10 @@ function GamePlay({
   const params = useParams();
   const matchId = Array.isArray(params.id) ? params.id[0] : params.id;
 
+  function normalizeLng(lng: number) {
+    return (((lng % 360) + 540) % 360) - 180;
+  }
+
   function backToStart() {
     setReload((prev) => prev + 1);
   }
@@ -72,11 +96,11 @@ function GamePlay({
     if (lat !== undefined && lng !== undefined && !submitted) {
       setSubmitted(true);
       try {
-        await api.post("/game/guess", {
-          lat: lat,
-          lng: (((lng % 360) + 540) % 360) - 180,
-          id: matchId,
-        });
+        if (saveGuess) {
+          await saveGuess(lat, normalizeLng(lng));
+        } else {
+          await api.post("/game/guess", { lat: lat, lng: normalizeLng(lng), id: matchId });
+        }
       } catch (err) {}
       onGuess && onGuess();
     }
@@ -85,11 +109,15 @@ function GamePlay({
   async function setPos(lat: number, lng: number) {
     if (!submitted) {
       const boundedLat = Math.max(-90, Math.min(90, lat));
-      await api.post("/game/plonk", {
-        id: matchId,
-        lng: (((lng % 360) + 540) % 360) - 180,
-        lat: boundedLat,
-      });
+      if (savePlonk) {
+        await savePlonk(boundedLat, normalizeLng(lng));
+      } else {
+        await api.post("/game/plonk", {
+          id: matchId,
+          lng: normalizeLng(lng),
+          lat: boundedLat,
+        });
+      }
       setLat(boundedLat);
       setLng(lng);
       onPlonk && onPlonk(boundedLat, lng);
@@ -122,6 +150,8 @@ function GamePlay({
           timeLimit={timeLimit}
           timeoutFunction={onTimeout}
           offset={offset}
+          timerPaused={timerPaused}
+          highlightTimer={highlightTimer}
           display={[
             { key: "SCORE", value: totalScore.toString() },
             { key: "ROUND", value: roundNumber.toString() },
@@ -134,22 +164,43 @@ function GamePlay({
           correctLng={correctLng}
           reload={reload}
           NMPZ={NMPZ}
+          pitch={pitch}
+          highlightMap={highlightGuessControls}
           map={
-            <BasicMapWithMarker
-              lat={lat}
-              lng={lng}
-              setPos={setPos}
-              mapBounds={mapBounds}
-              cosmetics={cosmetics}
-            />
+            hideMap ? null : (
+              <BasicMapWithMarker
+                lat={lat}
+                lng={lng}
+                setPos={setPos}
+                mapBounds={mapBounds}
+                cosmetics={cosmetics}
+              />
+            )
           }
         />
       </div>
       <div className="game-footer">
         <div className="footer-grid">
           <div className="footer-grid-left-elements">
-            {!NMPZ && (
-              <button className="back-to-start-button dark-hover-button" onClick={backToStart}>
+            {!NMPZ && !hideBackToStart && (
+              <button
+                className={`back-to-start-button dark-hover-button ${highlightBackToStart ? "game-button-highlighted" : ""}`}
+                onClick={backToStart}
+              >
+                {highlightBackToStart && (
+                  // A long diagonal arrow, tip at the bottom left, so it reaches from the
+                  // overlay text down to the button.
+                  <svg className="back-to-start-pointer" viewBox="0 0 100 100" aria-hidden="true">
+                    <path
+                      d="M92 8 L12 88 M12 88 L12 56 M12 88 L44 88"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="11"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                    />
+                  </svg>
+                )}
                 Back To Start
               </button>
             )}
@@ -162,7 +213,7 @@ function GamePlay({
               <button
                 onClick={submitGuess}
                 disabled={lat !== undefined && lng !== undefined && !submitted ? false : true}
-                className="game-button"
+                className={`game-button ${highlightGuessControls ? "game-button-highlighted" : ""}`}
               >
                 <b className="block">Submit</b>
               </button>

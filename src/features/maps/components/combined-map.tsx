@@ -9,9 +9,19 @@ interface CombinedMapProps {
   reload: number;
   NMPZ: boolean;
   map: React.ReactNode;
+  pitch?: number;
+  highlightMap?: boolean;
 }
 
-function CombinedMap({ correctLat, correctLng, reload, NMPZ, map }: CombinedMapProps) {
+function CombinedMap({
+  correctLat,
+  correctLng,
+  reload,
+  NMPZ,
+  map,
+  pitch,
+  highlightMap = false,
+}: CombinedMapProps) {
   const [isHovered, setIsHovered] = useState(false);
 
   const handleMouseEnterMap = () => {
@@ -27,10 +37,13 @@ function CombinedMap({ correctLat, correctLng, reload, NMPZ, map }: CombinedMapP
   return (
     <div className="relative">
       <div className={`${NMPZ ? "NMPZ" : ""} street-view-container`} key={reload}>
-        <StreetView lat={correctLat} lng={correctLng} />
+        <StreetView lat={correctLat} lng={correctLng} pitch={pitch} />
       </div>
       {map && (
-        <div style={{ position: "absolute", bottom: "1.5%", right: "0.8%" }}>
+        <div
+          className={highlightMap ? "game-map-highlighted" : ""}
+          style={{ position: "absolute", bottom: "1.5%", right: "0.8%" }}
+        >
           <div
             className={`game-map-wrapper ${isHovered ? "hovered" : ""}`}
             onMouseEnter={handleMouseEnterMap}

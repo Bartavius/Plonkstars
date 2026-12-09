@@ -13,7 +13,9 @@ function MapTileLayer({ size = 256, offset = 0 }: MapTileLayerProps) {
   const url = tileLayers[mapNumber].url;
   const attribution = tileLayers[mapNumber].attribution;
   return (
+    // Leaflet reads tileSize and zoomOffset only on creation, so remount when they change.
     <TileLayer
+      key={`${size}:${offset}`}
       url={url}
       attribution={attribution}
       tileSize={size}

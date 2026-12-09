@@ -1,0 +1,130 @@
+.click-demo {
+  position: relative;
+  align-self: center;
+  width: 200px;
+  height: 110px;
+  margin-top: 8px;
+}
+
+/* Road running away from the viewer, under the arrow. */
+.click-demo-road {
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  width: 120px;
+  height: 100px;
+  transform: translateX(-50%);
+  clip-path: polygon(38% 0, 62% 0, 100% 100%, 0 100%);
+  background: rgba(120, 120, 120, 0.35);
+}
+
+.click-demo-arrow {
+  position: absolute;
+  left: 50%;
+  top: 34px;
+  width: 64px;
+  height: 36px;
+  transform: translateX(-50%);
+}
+
+.click-demo-arrow svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.click-demo-arrow path {
+  fill: var(--plonk-stars-white);
+  stroke: rgba(0, 0, 0, 0.45);
+  stroke-width: 2;
+  stroke-linejoin: round;
+  animation: click-demo-arrow 2.5s ease-in-out infinite;
+}
+
+.click-demo-ripple {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 40px;
+  height: 40px;
+  margin: -20px 0 0 -20px;
+  border: 2px solid var(--plonk-stars-white);
+  border-radius: 50%;
+  opacity: 0;
+  animation: click-demo-ripple 2.5s ease-out infinite;
+}
+
+.click-demo-hand {
+  position: absolute;
+  left: 92px;
+  top: 52px;
+  width: 28px;
+  height: 28px;
+  color: var(--plonk-stars-white);
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.6));
+  animation: click-demo-hand 2.5s ease-in-out infinite;
+}
+
+/* Hand slides in from the bottom right, presses at 50%, then fades. */
+@keyframes click-demo-hand {
+  0% {
+    opacity: 0;
+    transform: translate(60px, 40px) scale(1);
+  }
+  12% {
+    opacity: 1;
+  }
+  40% {
+    transform: translate(0, 0) scale(1);
+  }
+  50% {
+    transform: translate(0, 0) scale(0.8);
+  }
+  58% {
+    transform: translate(0, 0) scale(1);
+  }
+  80% {
+    opacity: 1;
+    transform: translate(0, 0) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(0, 0) scale(1);
+  }
+}
+
+@keyframes click-demo-ripple {
+  0%,
+  50% {
+    opacity: 0;
+    transform: scale(0.4);
+  }
+  52% {
+    opacity: 0.9;
+  }
+  80%,
+  100% {
+    opacity: 0;
+    transform: scale(1.8);
+  }
+}
+
+@keyframes click-demo-arrow {
+  0%,
+  48%,
+  70%,
+  100% {
+    fill: var(--plonk-stars-white);
+  }
+  52% {
+    fill: #ffe27a;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .click-demo-arrow path,
+  .click-demo-ripple,
+  .click-demo-hand {
+    animation: none;
+  }
+}

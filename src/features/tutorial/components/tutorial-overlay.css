@@ -1,0 +1,65 @@
+.tutorial-overlay {
+  /* Above the navbar (102) and Leaflet's map controls (1000). */
+  z-index: 1100;
+  position: fixed;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background: radial-gradient(ellipse at center, rgba(0, 0, 0, 0.75) 0%, rgba(0, 0, 0, 0.92) 100%);
+  animation: tutorial-overlay-fade-in 400ms ease-out;
+}
+
+.tutorial-overlay-dismissable {
+  cursor: pointer;
+}
+
+.tutorial-overlay-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  text-align: center;
+  animation: tutorial-overlay-rise 600ms ease-out;
+}
+
+.tutorial-overlay-continue {
+  margin-top: 48px;
+  font-size: 18px;
+  font-weight: 600;
+  color: #9ca3af;
+  animation: tutorial-overlay-blink 2s ease-in-out infinite;
+}
+
+@keyframes tutorial-overlay-blink {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0;
+  }
+}
+
+@keyframes tutorial-overlay-fade-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes tutorial-overlay-rise {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tutorial-overlay,
+  .tutorial-overlay-content,
+  .tutorial-overlay-continue {
+    animation: none;
+  }
+}

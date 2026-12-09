@@ -3,17 +3,28 @@ import { useEffect, useState } from "react";
 import { colorGradient } from "@/lib/color-gradient";
 import "./timer.css";
 interface TimerProps {
-  time: Date;
+  time?: Date;
   timeLimit: number;
   offset?: number;
   timeoutFunction?: () => void;
+  // Shows the full time limit without counting down or timing out.
+  paused?: boolean;
 }
 
-function Timer({ time, timeLimit, offset = 0, timeoutFunction }: TimerProps) {
+function Timer({ time, timeLimit, offset = 0, timeoutFunction, paused = false }: TimerProps) {
   const [timeLeft, setTimeLeft] = useState<number>(0);
   const [percentRemaining, setPercentRemaining] = useState<number>(1);
   useEffect(() => {
+    if (paused || !time) {
+      setTimeLeft(timeLimit);
+      setPercentRemaining(1);
+      return;
+    }
+
     function updateTimer() {
+      if (!time) {
+        return;
+      }
       const now = new Date().getTime() + offset;
       const remaining = (time.getTime() - now) / 1000;
       setTimeLeft(Math.max(remaining, 0));
@@ -26,7 +37,7 @@ function Timer({ time, timeLimit, offset = 0, timeoutFunction }: TimerProps) {
     const intervalId = setInterval(updateTimer, 100);
     updateTimer();
     return () => clearInterval(intervalId);
-  }, [time, timeLimit, timeoutFunction]);
+  }, [time, timeLimit, timeoutFunction, paused]);
 
   const hours = Math.floor(timeLeft / 3600);
   const minutes = Math.floor((timeLeft % 3600) / 60);

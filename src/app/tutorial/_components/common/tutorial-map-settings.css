@@ -1,0 +1,27 @@
+.tutorial-map-settings {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  gap: 12px 16px;
+  margin-top: 4px;
+  font-size: 16px;
+}
+
+.tutorial-map-settings label {
+  font-weight: 600;
+  color: var(--plonk-stars-white);
+}
+
+.tutorial-map-settings select {
+  padding: 6px 12px;
+  border-radius: 6px;
+  border: 1px solid rgba(235, 235, 235, 0.3);
+  background-color: rgba(0, 0, 0, 0.5);
+  color: var(--plonk-stars-white);
+  cursor: pointer;
+}
+
+.tutorial-map-settings input[type="range"] {
+  accent-color: var(--plonk-stars-red);
+  cursor: pointer;
+}

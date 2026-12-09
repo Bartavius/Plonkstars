@@ -5,9 +5,10 @@ interface ModalProps {
   isOpen: boolean;
   onClose: () => void;
   children: ReactNode;
+  className?: string;
 }
 
-function Modal({ isOpen, onClose, children }: ModalProps) {
+function Modal({ isOpen, onClose, children, className }: ModalProps) {
   const modalRef = useRef<HTMLDivElement>(null);
   const [clickedOutside, setClickedOutside] = useState(false);
 
@@ -38,7 +39,7 @@ function Modal({ isOpen, onClose, children }: ModalProps) {
       className="fixed inset-0 bg-black bg-opacity-50 flex justify-center flex-col items-center"
     >
       <div className="navbar-buffer" />
-      <div className="modal-window" onClick={(e) => e.stopPropagation()}>
+      <div className={`modal-window ${className ?? ""}`} onClick={(e) => e.stopPropagation()}>
         <button className="float-right text-xl font-bold" onClick={onClose}>
           &times;
         </button>

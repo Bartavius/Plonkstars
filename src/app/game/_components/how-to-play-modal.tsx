@@ -1,11 +1,17 @@
+import { useRouter } from "next/navigation";
+
 import { Modal } from "@/components/primitives/modal";
+
 import "./how-to-play-modal.css";
+
 interface HowToPlayModalProps {
   open: boolean;
   onClose: () => void;
 }
 
 function HowToPlayModal({ open, onClose }: HowToPlayModalProps) {
+  const router = useRouter();
+
   return (
     <Modal onClose={onClose} isOpen={open}>
       <div className="how-to-play-modal">
@@ -41,6 +47,15 @@ function HowToPlayModal({ open, onClose }: HowToPlayModalProps) {
               the best geographical knowledge!
             </div>
           </div>
+        </div>
+        <div className="flex flex-col items-center gap-3 mt-6">
+          <p className="font-bold">Rather learn by doing? Play a short tutorial game.</p>
+          <button
+            className="game-setup-btn px-6 py-2 rounded-lg font-semibold"
+            onClick={() => router.push("/tutorial")}
+          >
+            Play Tutorial
+          </button>
         </div>
       </div>
     </Modal>

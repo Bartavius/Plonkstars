@@ -205,6 +205,9 @@ body {
 
 .gray-disabled:disabled {
   background-color: gray;
+  /* Beats .dark-hover-button:hover and .accordion-toggle's pointer cursor. */
+  cursor: not-allowed;
+  filter: none;
 }
 
 .pixelated {
