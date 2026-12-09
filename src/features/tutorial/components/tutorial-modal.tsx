@@ -1,6 +1,5 @@
 "use client";
 
-import { Sigmar } from "next/font/google";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import { useDispatch } from "react-redux";
@@ -13,8 +12,6 @@ import { useAppSelector } from "@/store/use-app-selector";
 import { setIsNew } from "@/store/user-slice";
 
 import "./tutorial-modal.css";
-
-const sigmar = Sigmar({ subsets: ["latin"], weight: "400" });
 
 function TutorialModal() {
   const router = useRouter();
@@ -55,7 +52,7 @@ function TutorialModal() {
       className="tutorial-modal-window"
     >
       <div className="tutorial-modal">
-        <h2 className="tutorial-title">Looks like you're new here!</h2>
+        <h2 className="tutorial-title">Looks like you&apos;re new here!</h2>
         <img
           className="tutorial-img"
           src="/HowToPlay/lookAround.gif"
