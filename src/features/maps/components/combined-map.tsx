@@ -35,7 +35,7 @@ function CombinedMap({
   };
 
   return (
-    <div className="relative">
+    <div className="relative select-none">
       <div className={`${NMPZ ? "NMPZ" : ""} street-view-container`} key={reload}>
         <StreetView lat={correctLat} lng={correctLng} pitch={pitch} />
       </div>
