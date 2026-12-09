@@ -21,7 +21,12 @@ export default function Logout() {
     if (error) {
       dispatch(setError(error));
     }
-    redirectLink ? router.push(redirectLink) : router.push("/");
+    if (redirectLink) {
+      router.push(redirectLink);
+    } else {
+      router.push("/");
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- logout must run once on mount
   }, [dispatch]);
 
   return (

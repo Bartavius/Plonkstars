@@ -127,6 +127,7 @@ function Summary({
     setHighlighted(0);
     setDisplayedGuesses(guesses);
     setDisplayedLocation(locations);
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- reset the view only when the leaderboard changes, not when guesses/locations get new array identities
   }, [leaderboard]);
   return (
     <div>

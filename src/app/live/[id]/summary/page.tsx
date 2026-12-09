@@ -67,7 +67,7 @@ export default function SummaryPage() {
     return () => {
       window.removeEventListener("keydown", handleKeyDown);
     };
-  }, []);
+  }, [router]);
 
   if (!data) {
     return <Loading />;

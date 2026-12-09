@@ -84,6 +84,7 @@ function Results({
     return () => {
       window.removeEventListener("keydown", handleKeyDown);
     };
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- bind the Space listener once; onClick is a parent closure recreated every render
   }, []);
 
   const thisUser = users.find((user) => user.user.username === this_user)!;
@@ -100,12 +101,12 @@ function Results({
     ? distanceString(thisUser.guess.distance)
     : undefined;
 
-  async function addLocation(id: string, name: string) {
+  async function addLocation(id: string) {
     if (correct === undefined) {
       return;
     }
     try {
-      const res = await api.post("/map/edit/bound/add", {
+      await api.post("/map/edit/bound/add", {
         ...correct,
         id,
         weight: 1,

@@ -1,4 +1,4 @@
-import { use, useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 
 import { DuelsMapResult } from "@/features/maps/components/duels-map-results";
 
@@ -47,6 +47,7 @@ function DuelsResults({
       setTimeLeft(Math.max(0, nextRoundTime.getTime() - now) / 1000);
     }, 100);
     return () => clearInterval(interval);
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- mount-only countdown; nextRoundTime is a Date that may be recreated every render
   }, []);
 
   const guesses = Object.keys(teamGuesses).reduce<Record<string, DuelsGuess[][]>>((acc, teamId) => {

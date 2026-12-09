@@ -39,6 +39,7 @@ function CosmeticScrollBox({
               cosmetic.image === selected ? "outline outline-4 outline-white" : ""
             }`}
           >
+            {/* eslint-disable-next-line @next/next/no-img-element -- plain <img> kept; next/image not configured */}
             <img
               className="w-full h-full pixelated object-contain"
               src={`cosmetics/${cosmetic.type.toUpperCase()}/${cosmetic.image}`}
@@ -56,6 +57,7 @@ function CosmeticScrollBox({
             }`}
             locked={true}
           >
+            {/* eslint-disable-next-line @next/next/no-img-element -- plain <img> kept; next/image not configured */}
             <img
               className="w-full h-full pixelated object-contain"
               src={`cosmetics/${cosmetic.type}/${cosmetic.image}`}

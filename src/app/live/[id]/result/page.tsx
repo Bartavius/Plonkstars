@@ -1,7 +1,7 @@
 "use client";
 
 import dynamic from "next/dynamic";
-import { useParams, useRouter, useSearchParams } from "next/navigation";
+import { useParams } from "next/navigation";
 import { Suspense, useEffect, useRef, useState } from "react";
 
 import { useLiveSocket } from "@/app/live/_hooks/use-live-socket";
@@ -45,9 +45,10 @@ export default function GameResultPage() {
         setIsHost(isHost.data.is_host);
         isHostRef.current = isHost.data.is_host;
         setPreload(false);
-      } catch (err) {}
+      } catch {}
     };
     getResults();
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- results are fetched once on mount; code is read from the party at that time
   }, []);
 
   const socketFunctions = {
@@ -61,7 +62,7 @@ export default function GameResultPage() {
     },
   };
 
-  const socket = useLiveSocket({
+  useLiveSocket({
     id: matchId?.toString() ?? "",
     state,
     functions: socketFunctions,

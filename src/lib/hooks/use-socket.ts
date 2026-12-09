@@ -40,6 +40,7 @@ function useSocket({ namespace, rooms, functions }: UseSocketOptions) {
       socket.disconnect();
       socketRef.current = null;
     };
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- reconnect only when the serialized rooms/handlers change; rooms and functions are new objects every render
   }, [memorizedRooms, namespace, token, memorizedFunctions]);
 
   return socketRef;

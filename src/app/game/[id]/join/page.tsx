@@ -34,7 +34,7 @@ export default function JoinGame() {
       router.push(`/game/${id}`);
     };
     joinGame();
-  }, []);
+  }, [dispatch, id, router]);
   return (
     <ProtectedRoutes allowDemo={true}>
       <Loading />

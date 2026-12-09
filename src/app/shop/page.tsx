@@ -86,6 +86,7 @@ export default function Page() {
               </h2>
               <div className="w-full h-64 flex justify-center items-center">
                 {response.cosmetic && response.refund != undefined ? (
+                  // eslint-disable-next-line @next/next/no-img-element -- dynamic cosmetic asset, next/image not configured
                   <img
                     src={`/cosmetics/${response.cosmetic.type}/${response.cosmetic.image}`}
                     alt={response.cosmetic.image.toString()}
@@ -93,6 +94,7 @@ export default function Page() {
                   />
                 ) : (
                   response.refund && (
+                    // eslint-disable-next-line @next/next/no-img-element -- dynamic cosmetic asset, next/image not configured
                     <img
                       src="/cosmetics/coin.png"
                       alt="coin"
@@ -172,12 +174,4 @@ const rarityColors: Record<CosmeticTiers | "COINS", string> = {
   RARE: "bg-blue-400 text-blue-900",
   EPIC: "bg-purple-400 text-purple-900",
   LEGENDARY: "bg-yellow-400 text-yellow-900 font-bold",
-};
-
-const darkerRarityColors: Record<CosmeticTiers, string> = {
-  COMMON: "bg-gray-500 text-gray-800",
-  UNCOMMON: "bg-green-600 text-green-900",
-  RARE: "bg-blue-600 text-blue-900",
-  EPIC: "bg-purple-600 text-purple-900",
-  LEGENDARY: "bg-yellow-600 text-yellow-900 font-bold",
 };

@@ -6,9 +6,7 @@ import { useDispatch } from "react-redux";
 import { Loading } from "@/components/primitives/loading";
 import { ProtectedRoutes } from "@/features/auth/components/protected-routes";
 import { joinParty } from "@/features/party/services/join-party";
-import { api } from "@/services/api";
 import { setError } from "@/store/error-slice";
-import { setPartyCode } from "@/store/party-slice";
 
 export default function JoinParty() {
   const searchParams = useSearchParams();
@@ -25,6 +23,7 @@ export default function JoinParty() {
       router,
       dispatch,
     });
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- join the party once on mount; re-running would rejoin
   }, []);
 
   return (

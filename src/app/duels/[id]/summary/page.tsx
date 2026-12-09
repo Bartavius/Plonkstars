@@ -85,9 +85,9 @@ export default function DuelsSummaryPage() {
       setLoading(false);
     }
     fetchData();
-  }, []);
+  }, [id]);
 
-  const socket = useDuelsSocket({ id, state });
+  useDuelsSocket({ id, state });
   if (loading || !userLoaded) {
     return <Loading />;
   }

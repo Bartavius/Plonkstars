@@ -30,14 +30,16 @@ function Timer({ time, timeLimit, offset = 0, timeoutFunction, paused = false }:
       setTimeLeft(Math.max(remaining, 0));
       setPercentRemaining(Math.max(remaining, 0) / timeLimit);
       if (remaining < -1) {
-        timeoutFunction && timeoutFunction();
+        if (timeoutFunction) {
+          timeoutFunction();
+        }
         clearInterval(intervalId);
       }
     }
     const intervalId = setInterval(updateTimer, 100);
     updateTimer();
     return () => clearInterval(intervalId);
-  }, [time, timeLimit, timeoutFunction, paused]);
+  }, [time, timeLimit, timeoutFunction, paused, offset]);
 
   const hours = Math.floor(timeLeft / 3600);
   const minutes = Math.floor((timeLeft % 3600) / 60);

@@ -57,6 +57,7 @@ export default function GameResultPage() {
       }
     };
     getResults();
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- results are fetched once on mount
   }, []);
 
   async function nextRound() {

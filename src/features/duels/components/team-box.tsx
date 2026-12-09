@@ -10,14 +10,7 @@ interface DuelsTeamBoxProps {
   onClick?: () => void;
 }
 
-function DuelsTeamBox({
-  placement,
-  teamInfo,
-  teamHP,
-  teamGuesses,
-  roundsWon,
-  onClick,
-}: DuelsTeamBoxProps) {
+function DuelsTeamBox({ placement, teamInfo, teamGuesses, roundsWon, onClick }: DuelsTeamBoxProps) {
   function getPlacementColor(placement: number): string {
     switch (placement) {
       case 1:

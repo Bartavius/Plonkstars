@@ -53,6 +53,7 @@ function TutorialModal() {
     >
       <div className="tutorial-modal">
         <h2 className="tutorial-title">Looks like you&apos;re new here!</h2>
+        {/* eslint-disable-next-line @next/next/no-img-element -- animated GIF from public/; next/image not configured */}
         <img
           className="tutorial-img"
           src="/HowToPlay/lookAround.gif"

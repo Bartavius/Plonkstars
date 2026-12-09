@@ -56,6 +56,7 @@ export default function Page() {
       }
     };
     fetchLocation(); //render loading screen later
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- initial load runs once; getRound is recreated every render
   }, []);
 
   const socketFunctions = {
@@ -79,7 +80,7 @@ export default function Page() {
     },
   };
 
-  const socket = useLiveSocket({
+  useLiveSocket({
     id: id?.toString() ?? "",
     state,
     functions: socketFunctions,

@@ -69,7 +69,7 @@ export default function PartyPage() {
   const code = useAppSelector((state) => state.party).code;
   const router = useRouter();
 
-  const socket = useSocket({
+  useSocket({
     namespace: "/party",
     rooms: { code: code },
     functions: {
@@ -159,7 +159,7 @@ export default function PartyPage() {
     setUpdate((prev) => prev + 1);
   }
 
-  async function updateGameState(data: unknown) {
+  async function updateGameState() {
     const state = await api.get<PartyGameState>(`/party/game/state?code=${code}`);
     setState(state.data);
   }
@@ -216,7 +216,7 @@ export default function PartyPage() {
     pushGame(state!);
   }
 
-  async function setMap(id: string, name: string) {
+  async function setMap(id: string) {
     setMapOpen(false);
     await api.post("/party/rules", { code, ...rules, map_id: id });
     setMessage("Saved Map");
@@ -275,6 +275,7 @@ export default function PartyPage() {
     return () => {
       window.removeEventListener("beforeunload", leaveLobby);
     };
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- initial fetch and unload listener run once on mount
   }, []);
 
   if (loading) {

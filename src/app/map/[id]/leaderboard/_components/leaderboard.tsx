@@ -73,7 +73,7 @@ function MapLeaderboard({ mapID }: MapLeaderboardProps) {
       );
       setHasNext(page < response.data.pages);
       setData(response.data);
-    } catch (error) {
+    } catch {
       router.push("/map");
     }
   };
@@ -88,6 +88,7 @@ function MapLeaderboard({ mapID }: MapLeaderboardProps) {
 
   useEffect(() => {
     getLeaderboard();
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- refetch only on page/NMPZ/user change; getLeaderboard is recreated every render
   }, [page, NMPZ, currentUsername]);
 
   const headers = {

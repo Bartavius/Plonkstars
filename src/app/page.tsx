@@ -31,6 +31,7 @@ export default function Home() {
         className="relative flex-grow z-10 flex flex-col items-center justify-center gap-8 px-4 text-center pt-24 sm:pt-28 md:pt-32"
         style={{ minHeight: "calc(100vh - 325px)" }}
       >
+        {/* eslint-disable-next-line @next/next/no-img-element -- static asset in public/, next/image not configured */}
         <img src="logo.png" alt="Map of Temperate Climate" className="logoImage" />
 
         <h1
@@ -46,21 +47,25 @@ export default function Home() {
           Get Started
         </button>
       </div>
+      {/* eslint-disable-next-line @next/next/no-img-element -- static asset in public/, next/image not configured */}
       <img
         src="PlonkStarsMaps/map1.png"
         alt="Map of Temperate Climate"
         className="mapImage mapImageTemprate"
       />
+      {/* eslint-disable-next-line @next/next/no-img-element -- static asset in public/, next/image not configured */}
       <img
         src="PlonkStarsMaps/map2.png"
         alt="Map of Red Sand Desert"
         className="mapImage mapImageCanyon"
       />
+      {/* eslint-disable-next-line @next/next/no-img-element -- static asset in public/, next/image not configured */}
       <img
         src="PlonkStarsMaps/map3.png"
         alt="Map of Temperate Climate"
         className="mapImage mapImageCity"
       />
+      {/* eslint-disable-next-line @next/next/no-img-element -- static asset in public/, next/image not configured */}
       <img
         src="PlonkStarsMaps/map4.png"
         alt="Map of Red Sand Desert"

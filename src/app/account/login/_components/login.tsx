@@ -39,6 +39,7 @@ function Login() {
       dispatch(clearBlockedURL());
       router.push(blockedURL);
     }
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- blockedURL changes once the blocked URL is cleared, which would push again
   }, [isAuth, demo]);
 
   const handleSubmit = async (e: React.FormEvent) => {
@@ -46,7 +47,9 @@ function Login() {
 
     try {
       {
-        buttonEnabled && setButtonEnabled(false);
+        if (buttonEnabled) {
+          setButtonEnabled(false);
+        }
         const response = await api.post("/account/login", {
           username,
           password,

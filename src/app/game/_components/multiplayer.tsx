@@ -17,7 +17,7 @@ interface MultiplayerProps {
 function Multiplayer({ loading, setLoading, setError }: MultiplayerProps) {
   const [input, setInput] = useState<string[]>(["", "", "", ""]);
   const [selectedIndex, setSelectedIndex] = useState(-1);
-  const [isFocused, setIsFocused] = useState(false);
+  const [, setIsFocused] = useState(false);
 
   const demo = isDemo();
 
@@ -121,7 +121,8 @@ function Multiplayer({ loading, setLoading, setError }: MultiplayerProps) {
             tabIndex={0}
             onFocus={() => setIsFocused(true)}
             onBlur={() => {
-              (setIsFocused(false), setSelectedIndex(-1));
+              setIsFocused(false);
+              setSelectedIndex(-1);
             }}
             onPaste={handlePaste}
             className="flex mb-2 gap-2 outline-none"

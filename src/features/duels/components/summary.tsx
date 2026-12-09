@@ -9,7 +9,6 @@ import type { DuelsUser } from "@/features/duels/types/duels-user";
 
 import { DuelsRoundSummary } from "./round-summary";
 import "./summary.css";
-import { DuelsTeamBox } from "./team-box";
 import { DuelsTeamSummary } from "./team-summary";
 interface DuelsSummaryProps {
   users: Record<string, DuelsUser>;
@@ -49,9 +48,6 @@ function DuelsSummary({
     }
   });
 
-  const winningTeam = teamPlacements[0];
-  const thisTeam = users[thisUser]?.team ?? winningTeam;
-
   const numRounds = locations.length;
   const bestGuesses = Array(numRounds).fill(null);
 
@@ -64,19 +60,6 @@ function DuelsSummary({
       });
     });
   });
-
-  const roundsWon = teamPlacements.reduce<Record<string, number[]>>((acc, teamId) => {
-    acc[teamId] = teamHP[teamId].reduce<[number, number[]]>(
-      (acc, hp, idx) => {
-        if (hp == acc[0]) {
-          acc[1].push(idx);
-        }
-        return [hp, acc[1]];
-      },
-      [startHP, []],
-    )[1];
-    return acc;
-  }, {});
 
   const [displayedGuesses, setDisplayedGuesses] =
     useState<Record<string, DuelsSummaryGuess[][]>>(teamGuesses);
@@ -155,6 +138,7 @@ function DuelsSummary({
 
   useEffect(() => {
     selectRound(view === "team" ? undefined : displayRound);
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- re-select only when the view toggles; selectRound is recreated every render
   }, [view]);
 
   return (

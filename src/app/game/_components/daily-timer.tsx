@@ -26,6 +26,7 @@ function DailyTimer({ time, offset = 0, onFinish }: DailyTimerProps) {
       });
     }, 1000);
     return () => clearInterval(interval);
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- restart the interval only when the target time changes; offset and onFinish must not reset it
   }, [time]);
 
   function formatTime(sec: number) {

@@ -17,6 +17,8 @@ function MapDeleteModal({ name, id, isOpen, onClose }: MapDeleteModalProps) {
   const [countdown, setCountdown] = useState<number>(-1);
   const router = useRouter();
 
+  const nameMatches = input === name;
+
   useEffect(() => {
     if (input === name && countdown === -1) {
       setCountdown(3);
@@ -33,7 +35,8 @@ function MapDeleteModal({ name, id, isOpen, onClose }: MapDeleteModalProps) {
     } else {
       setCountdown(-1);
     }
-  }, [input === name]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- the countdown starts only when the typed name starts/stops matching; adding countdown would restart the timer every tick
+  }, [nameMatches]);
 
   async function deleteMap() {
     setDeleting(true);

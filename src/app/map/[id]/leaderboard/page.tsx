@@ -49,13 +49,14 @@ export default function MapLeaderboardPage() {
         setPermission(permission.data.permission);
       }
       setLoading(false);
-    } catch (error) {
+    } catch {
       router.push("/map");
     }
   };
 
   useEffect(() => {
     getMapInfo();
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- load once on mount; getMapInfo is recreated every render
   }, []);
 
   if (!stats || loading === undefined) {

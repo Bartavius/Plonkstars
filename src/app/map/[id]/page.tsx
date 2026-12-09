@@ -72,7 +72,7 @@ export default function MapInfoPage() {
       }
       const bounds = await api.get(`/map/bounds?id=${mapID}`);
       setBounds(bounds.data);
-    } catch (error) {
+    } catch {
       router.push("/map");
     }
   };
@@ -122,6 +122,7 @@ export default function MapInfoPage() {
 
   useEffect(() => {
     getMapInfo();
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- load once on mount; getMapInfo is recreated every render
   }, []);
 
   if (!stats || permission === undefined) {

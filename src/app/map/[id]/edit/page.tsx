@@ -50,14 +50,14 @@ export default function EditMapPage() {
   const MAPID = useParams().id;
   const router = useRouter();
 
-  const socket = useSocket({
+  useSocket({
     namespace: "/map/edit",
     rooms: { id: MAPID?.toString() },
     functions: {
       add: (data: BoundsAddedEvent) => setBounds((prevBounds) => [...prevBounds, ...data.bounds]),
       remove: (data: BoundsRemovedEvent) =>
         setBounds((prevBounds) => prevBounds.filter((bound) => !data.bounds.includes(bound.id!))),
-      message: (msg) => setConnected(true),
+      message: () => setConnected(true),
     },
   });
 
@@ -70,7 +70,7 @@ export default function EditMapPage() {
       const response = await api.get(`/map/bounds?id=${MAPID}`);
       setBounds(response.data);
       setLoading(false);
-    } catch (error) {
+    } catch {
       router.push("/map");
     }
   };
@@ -84,22 +84,27 @@ export default function EditMapPage() {
         const res = await api.delete("/map/edit/bound/remove", {
           data: { b_id: selectedBound.id, id: MAPID },
         });
-        !connected && setBounds(bounds.filter((bound) => bound.id != res.data.id));
+        if (!connected) {
+          setBounds(bounds.filter((bound) => bound.id != res.data.id));
+        }
       } else {
         const res = await api.post("/map/edit/bound/add", {
           ...selectedBound,
           id: MAPID,
           weight: weight,
         });
-        !connected && setBounds((prevBounds) => [...prevBounds, res.data]);
+        if (!connected) {
+          setBounds((prevBounds) => [...prevBounds, res.data]);
+        }
       }
       setExistingBound(false);
       setSelectedBound(undefined);
-    } catch (error) {}
+    } catch {}
   }
 
   useEffect(() => {
     getLocations();
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- load once on mount; getLocations is recreated every render
   }, []);
 
   const onSelect = (location: Location | Bounds | undefined, rectSelected: boolean) => {

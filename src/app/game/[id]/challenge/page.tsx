@@ -38,6 +38,7 @@ export default function ChallengePage() {
 
   useEffect(() => {
     getData();
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- session info is fetched once on mount; getData is recreated every render
   }, []);
 
   if (!data) {

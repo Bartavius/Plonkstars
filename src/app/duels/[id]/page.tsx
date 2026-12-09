@@ -109,7 +109,7 @@ export default function DuelsGamePage() {
       setLoading(false);
     }
     fetchData();
-  }, []);
+  }, [id]);
 
   const socketFunctions = {
     guess: (data: DuelsGuessEvent) => {
@@ -138,7 +138,7 @@ export default function DuelsGamePage() {
     },
   };
 
-  const socket = useDuelsSocket({ id, state, functions: socketFunctions });
+  useDuelsSocket({ id, state, functions: socketFunctions });
   if (loading) {
     return <Loading />;
   }

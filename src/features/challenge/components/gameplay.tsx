@@ -101,8 +101,10 @@ function GamePlay({
         } else {
           await api.post("/game/guess", { lat: lat, lng: normalizeLng(lng), id: matchId });
         }
-      } catch (err) {}
-      onGuess && onGuess();
+      } catch {}
+      if (onGuess) {
+        onGuess();
+      }
     }
   }
 
@@ -120,7 +122,9 @@ function GamePlay({
       }
       setLat(boundedLat);
       setLng(lng);
-      onPlonk && onPlonk(boundedLat, lng);
+      if (onPlonk) {
+        onPlonk(boundedLat, lng);
+      }
     }
   }
 
@@ -140,6 +144,7 @@ function GamePlay({
     return () => {
       window.removeEventListener("keydown", handleKeyDown);
     };
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- submitGuess is recreated every render; the listener is rebound only when the guess changes
   }, [lat, lng]);
 
   return (

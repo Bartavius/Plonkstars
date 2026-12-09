@@ -36,7 +36,9 @@ function Register() {
     e.preventDefault();
     try {
       {
-        buttonEnabled && setButtonEnabled(false);
+        if (buttonEnabled) {
+          setButtonEnabled(false);
+        }
         if (password !== confirmPassword) {
           throw new Error("Passwords do not match");
         }

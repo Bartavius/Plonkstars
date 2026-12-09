@@ -60,6 +60,7 @@ function TeamSettings({ teamInfo, setMessage, onClose }: TeamSettingsProps) {
       setLocalSettings(teamInfo);
       setName(teamInfo.name);
     }
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- must run only when teamInfo changes, compared against the current localSettings
   }, [teamInfo]);
 
   useEffect(() => {

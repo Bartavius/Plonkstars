@@ -51,6 +51,7 @@ export default function SummaryPage() {
       }
     };
     fetchGuesses();
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- fetch once per map id; searchParams are read at load time
   }, [params.id]);
 
   if (!data) {

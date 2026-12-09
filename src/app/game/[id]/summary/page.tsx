@@ -87,7 +87,7 @@ export default function SummaryPage() {
       }
     };
     fetchGuesses();
-  }, [params.id]);
+  }, [params.id, demo]);
 
   useEffect(() => {
     const handleKeyDown = (event: KeyboardEvent) => {
@@ -106,6 +106,7 @@ export default function SummaryPage() {
     return () => {
       window.removeEventListener("keydown", handleKeyDown);
     };
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- gameMenu and startNewGame are recreated every render
   }, [isHost]);
 
   if (!data || isHost === undefined) {

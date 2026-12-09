@@ -1,6 +1,6 @@
 "use client";
 import { useRouter, useParams } from "next/navigation";
-import { useState, useEffect, use } from "react";
+import { useState, useEffect } from "react";
 
 import { ProtectedRoutes } from "@/features/auth/components/protected-routes";
 import { GamePlay } from "@/features/challenge/components/gameplay";
@@ -73,6 +73,7 @@ export default function Page() {
       }
     };
     fetchLocation();
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- initial load runs once; the helpers are recreated every render
   }, []);
 
   if (loading || !userLoaded) {

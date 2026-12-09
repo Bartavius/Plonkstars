@@ -22,6 +22,7 @@ function UserIcon({ data, className }: UserIconProps) {
   return (
     <div className={`${className ? className : "w-full h-full"}`}>
       <div className="relative flex justify-center items-center max-w-full max-h-full aspect-square">
+        {/* eslint-disable-next-line @next/next/no-img-element -- layered avatar images; next/image not configured */}
         <img
           src="/PlonkStarsAvatar.png"
           style={{
@@ -47,6 +48,7 @@ function UserIcon({ data, className }: UserIconProps) {
               transform: `scale(${face.scale})`,
             }}
           >
+            {/* eslint-disable-next-line @next/next/no-img-element -- layered avatar images; next/image not configured */}
             <img
               src={`/cosmetics/FACE/${face.image}`}
               alt={face.item_name}
@@ -64,6 +66,7 @@ function UserIcon({ data, className }: UserIconProps) {
               transform: `scale(${body.scale})`,
             }}
           >
+            {/* eslint-disable-next-line @next/next/no-img-element -- layered avatar images; next/image not configured */}
             <img
               src={`/cosmetics/BODY/${body.image}`}
               alt={body.item_name}
@@ -81,6 +84,7 @@ function UserIcon({ data, className }: UserIconProps) {
               transform: `scale(${hat.scale})`,
             }}
           >
+            {/* eslint-disable-next-line @next/next/no-img-element -- layered avatar images; next/image not configured */}
             <img
               src={`/cosmetics/HAT/${hat.image}`}
               alt={hat.item_name}

@@ -1,5 +1,5 @@
 "use client";
-import { useParams, useRouter } from "next/navigation";
+import { useParams } from "next/navigation";
 import { useEffect, useState } from "react";
 
 import { useDuelsSocket } from "@/app/duels/_hooks/use-duels-socket";
@@ -24,7 +24,6 @@ interface TeamHP {
 export default function DuelsResultsPage() {
   const params = useParams();
   const id = typeof params.id === "string" ? params.id : "";
-  const router = useRouter();
 
   const [location, setLocation] = useState<{ lat: number; lng: number }>({ lat: 0, lng: 0 });
   const [teams, setTeams] = useState<Record<string, DuelsTeam>>({});
@@ -96,9 +95,9 @@ export default function DuelsResultsPage() {
       setLoading(false);
     }
     fetchData();
-  }, []);
+  }, [id]);
 
-  const socket = useDuelsSocket({ id, state: state });
+  useDuelsSocket({ id, state: state });
 
   if (loading || !userLoaded) {
     return <Loading />;

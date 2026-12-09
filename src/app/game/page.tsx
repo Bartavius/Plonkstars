@@ -81,6 +81,7 @@ function Game() {
       }
     }
     fetchRules();
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- rules config loads once; lastSetting.map_id changes when the defaults are dispatched
   }, []);
 
   useEffect(() => {
@@ -90,7 +91,9 @@ function Game() {
   const startGame = async (event: React.FormEvent) => {
     event.preventDefault();
     {
-      !loading && setLoading(true);
+      if (!loading) {
+        setLoading(true);
+      }
       try {
         const response = await api.post("/game/create", rules);
         dispatch(
@@ -151,7 +154,9 @@ function Game() {
                   }`}
                   disabled={loading}
                   onClick={() => {
-                    !loading && setIsModalOpen(true);
+                    if (!loading) {
+                      setIsModalOpen(true);
+                    }
                     if (mapIntro === "pick") {
                       setMapIntro("recommend");
                     }

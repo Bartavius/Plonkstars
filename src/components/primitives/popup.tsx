@@ -14,8 +14,6 @@ interface PopupProps {
 function Popup({
   duration = 2000,
   fadeOut = 1000,
-  background,
-  color,
   update,
   className,
   type = "info",
@@ -70,6 +68,7 @@ function Popup({
     showPopup();
 
     return () => clearTimeouts();
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- re-run only when the message or update counter changes, not on every render
   }, [update, children]);
 
   function handleClick() {

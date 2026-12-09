@@ -107,6 +107,7 @@ function DuelsGameplay({
       window.removeEventListener("keydown", handleKeyDown);
       clearInterval(intervalId);
     };
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- mount-only: bind keys and start the rotation interval once; submitGuess is recreated every render
   }, []);
 
   return (

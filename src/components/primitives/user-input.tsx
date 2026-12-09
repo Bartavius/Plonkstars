@@ -26,7 +26,7 @@ function UserInput({
     if (data.type === "number" && typeof value === "string") {
       try {
         value = parseFloat(value);
-      } catch (e) {
+      } catch {
         setError(`${data.name} must be a number`);
         return;
       }
@@ -35,7 +35,7 @@ function UserInput({
     if (data.type === "integer" && typeof value === "string") {
       try {
         value = parseInt(value);
-      } catch (e) {
+      } catch {
         setError(`${data.name} must be an integer`);
         return;
       }

@@ -60,7 +60,10 @@ function useLiveSocket({ id, state, functions }: UseLiveSocketOptions) {
   }
 
   useEffect(() => {
-    state && pushState(state);
+    if (state) {
+      pushState(state);
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- pushState is recreated every render; only re-run on state change
   }, [state]);
 
   return socket;

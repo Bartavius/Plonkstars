@@ -42,7 +42,8 @@ function MapCard({ map, onClick, className = "" }: MapCardProps) {
       className={`map-card ${onClick ? "map-card-clickable" : ""} ${className}`}
       onClick={onClick}
     >
-      <img src="/PlonkStarsMarker.png" className="h-full p-4" />
+      {/* eslint-disable-next-line @next/next/no-img-element -- static public asset; next/image not configured */}
+      <img src="/PlonkStarsMarker.png" alt="" className="h-full p-4" />
       <div className="map-title">
         <div className="map-name">{map.name}</div>
         <div className="map-creator">{map.creator}</div>

@@ -40,6 +40,7 @@ export function FitBounds({ locations, options, summary }: FitBoundsProps) {
       ];
       map.fitBounds(bounds, options);
     }
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- refit only when the serialized locations change (summary mode); options/bounds are recomputed every render
   }, [string]);
 
   return null;

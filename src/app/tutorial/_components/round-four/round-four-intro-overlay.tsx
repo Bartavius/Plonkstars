@@ -23,8 +23,8 @@ function RoundFourIntroOverlay({ roundNumber, onContinue }: RoundFourIntroOverla
         start when you click continue.
       </p>
       <p>
-        When time runs out, your pin is gets submitted wherever it is. No pin means no points, so drop one
-        early and move it as you learn more!
+        When time runs out, your pin is gets submitted wherever it is. No pin means no points, so
+        drop one early and move it as you learn more!
       </p>
     </TutorialInfoOverlay>
   );

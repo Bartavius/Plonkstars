@@ -45,6 +45,7 @@ function MapSearch({ mapSelect, pageSize, bodySize, editable = false }: MapSearc
 
   useEffect(() => {
     query();
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- fetch only when page or search term changes; query is recreated every render
   }, [page, mapName]);
 
   return (
